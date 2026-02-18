@@ -1,0 +1,189 @@
+#include <iostream>
+#include <string>
+#include <algorithm>
+#include <sstream>
+#include <map>
+
+using namespace std;
+
+// 1. Search Word
+void searchWord(string sentence) {
+    string word;
+    cout << "Enter word to search: ";
+    getline(cin, word);
+
+    if (sentence.find(word) != string::npos)
+        cout << "Word found in sentence.\n";
+    else
+        cout << "Word NOT found.\n";
+}
+
+// 2. Replace Word
+string replaceWord(string sentence) {
+    string oldWord, newWord;
+    cout << "Enter word to replace: ";
+    getline(cin, oldWord);
+    cout << "Enter new word: ";
+    getline(cin, newWord);
+
+    size_t pos = sentence.find(oldWord);
+    while (pos != string::npos) {
+        sentence.replace(pos, oldWord.length(), newWord);
+        pos = sentence.find(oldWord, pos + newWord.length());
+    }
+
+    cout << "Updated sentence: " << sentence << endl;
+    return sentence;
+}
+
+// 3. Count Repeating Words
+void countRepeatingWords(string sentence) {
+    stringstream ss(sentence);
+    string word;
+    map<string, int> wordCount;
+
+    while (ss >> word)
+        wordCount[word]++;
+
+    cout << "\nWord Frequencies:\n";
+    for (auto pair : wordCount)
+        cout << pair.first << " : " << pair.second << endl;
+}
+
+// 4. Count Total Vowels
+void countVowels(string sentence) {
+    int count = 0;
+    for (char ch : sentence) {
+        ch = tolower(ch);
+        if (ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u')
+            count++;
+    }
+    cout << "Total vowels: " << count << endl;
+}
+
+// 5. Count Consonants
+void countConsonants(string sentence) {
+    int count = 0;
+    for (char ch : sentence) {
+        ch = tolower(ch);
+        if (isalpha(ch) && !(ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u'))
+            count++;
+    }
+    cout << "Total consonants: " << count << endl;
+}
+
+// 6. Vowels in Each Word
+void vowelsInEachWord(string sentence) {
+    stringstream ss(sentence);
+    string word;
+
+    cout << "\nVowels in each word:\n";
+
+    while (ss >> word) {
+        cout << word << " -> ";
+        bool found = false;
+
+        for (char ch : word) {
+            ch = tolower(ch);
+            if (ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u') {
+                cout << ch << " ";
+                found = true;
+            }
+        }
+
+        if (!found)
+            cout << "No vowels";
+
+        cout << endl;
+    }
+}
+
+// 7. Longest & Smallest Word
+void minMaxWord(string sentence) {
+    stringstream ss(sentence);
+    string word, longest="", smallest="";
+    bool first = true;
+
+    while (ss >> word) {
+        if (first) {
+            longest = smallest = word;
+            first = false;
+        }
+        if (word.length() > longest.length())
+            longest = word;
+        if (word.length() < smallest.length())
+            smallest = word;
+    }
+
+    cout << "Longest word: " << longest << endl;
+    cout << "Smallest word: " << smallest << endl;
+}
+
+// 8. Sort Characters
+void sortCharacters(string sentence) {
+    sort(sentence.begin(), sentence.end());
+    cout << "Sorted characters: " << sentence << endl;
+}
+
+// 9. Reverse String
+void reverseString(string sentence) {
+    reverse(sentence.begin(), sentence.end());
+    cout << "Reversed string: " << sentence << endl;
+}
+
+// 10. Palindrome Check
+void checkPalindrome(string sentence) {
+    string temp = sentence;
+    reverse(sentence.begin(), sentence.end());
+
+    if (temp == sentence)
+        cout << "It is a Palindrome.\n";
+    else
+        cout << "It is NOT a Palindrome.\n";
+}
+
+int main() {
+    string sentence;
+
+    // 🔹 Asking user to input sentence
+    cout << "Enter a sentence: ";
+    getline(cin, sentence);
+
+    int choice;
+
+    do {
+        cout << "\n========== MENU ==========\n";
+        cout << "1. Search Word\n";
+        cout << "2. Replace Word\n";
+        cout << "3. Count Repeating Words\n";
+        cout << "4. Count Total Vowels\n";
+        cout << "5. Count Consonants\n";
+        cout << "6. Find Vowels in Each Word\n";
+        cout << "7. Find Longest & Smallest Word\n";
+        cout << "8. Sort Characters\n";
+        cout << "9. Reverse String\n";
+        cout << "10. Check Palindrome\n";
+        cout << "11. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+        cin.ignore();
+
+        switch(choice) {
+            case 1: searchWord(sentence); break;
+            case 2: sentence = replaceWord(sentence); break;
+            case 3: countRepeatingWords(sentence); break;
+            case 4: countVowels(sentence); break;
+            case 5: countConsonants(sentence); break;
+            case 6: vowelsInEachWord(sentence); break;
+            case 7: minMaxWord(sentence); break;
+            case 8: sortCharacters(sentence); break;
+            case 9: reverseString(sentence); break;
+            case 10: checkPalindrome(sentence); break;
+            case 11: cout << "Exiting program...\n"; break;
+            default: cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 11);
+
+    return 0;
+}
